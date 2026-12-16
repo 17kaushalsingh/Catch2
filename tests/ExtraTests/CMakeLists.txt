@@ -272,6 +272,18 @@ set_tests_properties(BenchmarksInCumulativeReporter
     COST 30
 )
 
+add_executable(BenchmarksInJsonReporter ${TESTS_DIR}/X39-BenchmarksInJsonReporter.cpp)
+target_link_libraries(BenchmarksInJsonReporter PRIVATE Catch2::Catch2WithMain)
+add_test(
+  NAME BenchmarksInJsonReporter
+  COMMAND Python3::Interpreter ${CATCH_DIR}/tests/TestScripts/testJsonBenchmarks.py $<TARGET_FILE:BenchmarksInJsonReporter>
+)
+set_tests_properties(BenchmarksInJsonReporter
+  PROPERTIES
+    LABELS "uses-python"
+    COST 30
+)
+
 add_executable(CasingInReporterNames ${TESTS_DIR}/X23-CasingInReporterNames.cpp)
 target_link_libraries(CasingInReporterNames PRIVATE Catch2::Catch2WithMain)
 add_test(
