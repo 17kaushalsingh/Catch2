@@ -26,6 +26,9 @@ cmake_version_regex = re.compile(r'cmake version (\d+)\.(\d+)\.(\d+)')
 CTEST_NAME_PREFIX = ' prefix '
 CTEST_NAME_SUFFIX = ' suffix '
 
+# Each element of `EXTRA_ARGS` has to be registered as a separate argument.
+CTEST_EXTRA_ARGS = ['--rng-seed', '1234', '--colour-mode', 'none']
+
 def get_cmake_version():
     result = subprocess.run(['cmake', '--version'],
                             capture_output = True,
@@ -130,10 +133,13 @@ def extract_tests_from_ctest(ctest_output) -> List[TestInfo]:
     for test in tests:
         test_command = test['command']
         # First part of the command is the binary, second is the filter,
-        # third is the `--order decl` arg for faster startup.
+        # then come the individual `EXTRA_ARGS`, and the last one is
+        # the `--order decl` arg for faster startup.
         # If there are less, registration has failed. If there are more,
         # registration has changed and the script needs updating.
-        assert len(test_command) == 3, test_command
+        assert len(test_command) == 3 + len(CTEST_EXTRA_ARGS), test_command
+        assert test_command[2:-1] == CTEST_EXTRA_ARGS, test_command
+        assert test_command[-1] == '--order decl', test_command
         test_name = test_command[1]
         labels = []
         for prop in test['properties']:

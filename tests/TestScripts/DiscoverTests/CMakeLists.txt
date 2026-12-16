@@ -18,6 +18,7 @@ catch_discover_tests(
   TEST_PREFIX " prefix "
   TEST_SUFFIX " suffix "
   ADD_TAGS_AS_LABELS
+  EXTRA_ARGS --rng-seed 1234 --colour-mode none
   DISCOVERY_MODE PRE_TEST
   ${extra_args}
 )

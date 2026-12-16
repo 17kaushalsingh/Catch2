@@ -403,8 +403,10 @@ function(catch_discover_tests_impl)
     ${_TEST_EXECUTOR}
     "${_TEST_EXECUTABLE}"
   )
+  # Note that `extra_args` must be expanded unquoted, so that each of its
+  # elements becomes a separate argument of the registered command.
   prepare_command_fragment(_args_reporter_fragment
-    "${extra_args}"
+    ${extra_args}
     "${reporter_arg}"
     "--order decl"
   )
