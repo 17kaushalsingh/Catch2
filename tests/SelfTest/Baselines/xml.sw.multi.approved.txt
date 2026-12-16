@@ -3200,6 +3200,65 @@ Approx( 1.23399996757507324 )
     </Expression>
     <OverallResult success="false" skips="0"/>
   </TestCase>
+  <TestCase name="Case insensitive ContainsSubstring handles empty and edge case inputs" tags="[matchers][string]" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        empty, ContainsSubstring( "", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "" contains: "" (case insensitive)
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        empty, ContainsSubstring( "", CaseSensitive::Yes )
+      </Original>
+      <Expanded>
+        "" contains: ""
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        abc, ContainsSubstring( "", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "abc" contains: "" (case insensitive)
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        empty, !ContainsSubstring( "a", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "" not contains: "a" (case insensitive)
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        abc, ContainsSubstring( "BC", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "abc" contains: "BC" (case insensitive)
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        abc, ContainsSubstring( "ABC", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "abc" contains: "ABC" (case insensitive)
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
+      <Original>
+        abc, !ContainsSubstring( "abcd", CaseSensitive::No )
+      </Original>
+      <Expanded>
+        "abc" not contains: "abcd" (case insensitive)
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="CaseInsensitiveEqualsTo is case insensitive" tags="[comparisons][string-case]" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
     <Section name="Degenerate cases" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
       <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
@@ -23495,6 +23554,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2239" failures="158" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="337" failures="96" expectedFailures="18" skips="6"/>
 </Catch2TestRun>

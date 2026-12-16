@@ -1303,6 +1303,7 @@ at Generators.tests.cpp:<line number>
     <testCase name="Arbitrary predicate matcher" duration="{duration}"/>
     <testCase name="Arbitrary predicate matcher/Function pointer" duration="{duration}"/>
     <testCase name="Arbitrary predicate matcher/Lambdas + different type" duration="{duration}"/>
+    <testCase name="Case insensitive ContainsSubstring handles empty and edge case inputs" duration="{duration}"/>
     <testCase name="Combining MatchAllOfGeneric does not nest" duration="{duration}"/>
     <testCase name="Combining MatchAnyOfGeneric does not nest" duration="{duration}"/>
     <testCase name="Combining MatchNotOfGeneric does not nest" duration="{duration}"/>

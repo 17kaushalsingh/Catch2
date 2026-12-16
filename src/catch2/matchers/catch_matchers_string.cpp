@@ -73,7 +73,10 @@ namespace Matchers {
         //  * The average case is much better, the worst case only happens rarely
         //  * We can implement BMH/other better searchers later if it matters
         Catch::Detail::CaseInsensitiveEqualTo eq;
-        for (size_t i = 0; i < source.size(); ++i) {
+        // Candidate start positions are [0, source.size() - m_target.size()],
+        // inclusive. This also covers the case where both strings are empty.
+        const size_t last_start = source.size() - m_target.size();
+        for ( size_t i = 0; i <= last_start; ++i ) {
             const auto substr = as_ref.substr( i, m_target.size() );
             bool found = eq( substr, m_target );
             if ( found ) { return true; }

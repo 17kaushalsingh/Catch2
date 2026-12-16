@@ -371,6 +371,13 @@ ToStringGeneral.tests.cpp:<line number>: passed: true with 1 message: '3'
 Message.tests.cpp:<line number>: failed: false with 1 message: 'a := 1'
 Message.tests.cpp:<line number>: passed: true with 1 message: 'a := 1'
 Message.tests.cpp:<line number>: failed: false with 1 message: 'a := 1'
+Matchers.tests.cpp:<line number>: passed: empty, ContainsSubstring( "", CaseSensitive::No ) for: "" contains: "" (case insensitive)
+Matchers.tests.cpp:<line number>: passed: empty, ContainsSubstring( "", CaseSensitive::Yes ) for: "" contains: ""
+Matchers.tests.cpp:<line number>: passed: abc, ContainsSubstring( "", CaseSensitive::No ) for: "abc" contains: "" (case insensitive)
+Matchers.tests.cpp:<line number>: passed: empty, !ContainsSubstring( "a", CaseSensitive::No ) for: "" not contains: "a" (case insensitive)
+Matchers.tests.cpp:<line number>: passed: abc, ContainsSubstring( "BC", CaseSensitive::No ) for: "abc" contains: "BC" (case insensitive)
+Matchers.tests.cpp:<line number>: passed: abc, ContainsSubstring( "ABC", CaseSensitive::No ) for: "abc" contains: "ABC" (case insensitive)
+Matchers.tests.cpp:<line number>: passed: abc, !ContainsSubstring( "abcd", CaseSensitive::No ) for: "abc" not contains: "abcd" (case insensitive)
 Details.tests.cpp:<line number>: passed: eq( "", "" ) for: true
 Details.tests.cpp:<line number>: passed: !(eq( "", "a" )) for: !false
 Details.tests.cpp:<line number>: passed: eq( "a", "a" ) for: true
@@ -2982,7 +2989,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2440 | 2239 passed | 158 failed | 43 failed as expected
 
 

@@ -255,6 +255,8 @@
 ##teamcity[testStarted name='Captures outlive section end']
 ##teamcity[testFailed name='Captures outlive section end' message='Message.tests.cpp:<line number>|n...............................................................................|n|nMessage.tests.cpp:<line number>|nexpression failed with message:|n  "a := 1"|n  REQUIRE( false )|nwith expansion:|n  false|n']
 ##teamcity[testFinished name='Captures outlive section end' duration="{duration}"]
+##teamcity[testStarted name='Case insensitive ContainsSubstring handles empty and edge case inputs']
+##teamcity[testFinished name='Case insensitive ContainsSubstring handles empty and edge case inputs' duration="{duration}"]
 ##teamcity[testStarted name='CaseInsensitiveEqualsTo is case insensitive']
 ##teamcity[testFinished name='CaseInsensitiveEqualsTo is case insensitive' duration="{duration}"]
 ##teamcity[testStarted name='CaseInsensitiveLess is case insensitive']

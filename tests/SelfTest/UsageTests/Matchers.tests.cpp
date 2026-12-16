@@ -123,6 +123,23 @@ TEST_CASE( "String matchers", "[matchers]" ) {
                 EndsWith( " SuBsTrInG", Catch::CaseSensitive::No ) );
 }
 
+TEST_CASE( "Case insensitive ContainsSubstring handles empty and edge case inputs",
+           "[matchers][string]" ) {
+    using Catch::CaseSensitive;
+
+    const std::string empty;
+    const std::string abc( "abc" );
+    CHECK_THAT( empty, ContainsSubstring( "", CaseSensitive::No ) );
+    CHECK_THAT( empty, ContainsSubstring( "", CaseSensitive::Yes ) );
+    CHECK_THAT( abc, ContainsSubstring( "", CaseSensitive::No ) );
+    CHECK_THAT( empty, !ContainsSubstring( "a", CaseSensitive::No ) );
+
+    // The match is at the very end of the string
+    CHECK_THAT( abc, ContainsSubstring( "BC", CaseSensitive::No ) );
+    CHECK_THAT( abc, ContainsSubstring( "ABC", CaseSensitive::No ) );
+    CHECK_THAT( abc, !ContainsSubstring( "abcd", CaseSensitive::No ) );
+}
+
 TEST_CASE( "Contains string matcher", "[.][failing][matchers]" ) {
     CHECK_THAT( testStringForMatching(),
                 ContainsSubstring( "not there", Catch::CaseSensitive::No ) );

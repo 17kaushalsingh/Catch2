@@ -2952,6 +2952,47 @@ with message:
   a := 1
 
 -------------------------------------------------------------------------------
+Case insensitive ContainsSubstring handles empty and edge case inputs
+-------------------------------------------------------------------------------
+Matchers.tests.cpp:<line number>
+...............................................................................
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( empty, ContainsSubstring( "", CaseSensitive::No ) )
+with expansion:
+  "" contains: "" (case insensitive)
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( empty, ContainsSubstring( "", CaseSensitive::Yes ) )
+with expansion:
+  "" contains: ""
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( abc, ContainsSubstring( "", CaseSensitive::No ) )
+with expansion:
+  "abc" contains: "" (case insensitive)
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( empty, !ContainsSubstring( "a", CaseSensitive::No ) )
+with expansion:
+  "" not contains: "a" (case insensitive)
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( abc, ContainsSubstring( "BC", CaseSensitive::No ) )
+with expansion:
+  "abc" contains: "BC" (case insensitive)
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( abc, ContainsSubstring( "ABC", CaseSensitive::No ) )
+with expansion:
+  "abc" contains: "ABC" (case insensitive)
+
+Matchers.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( abc, !ContainsSubstring( "abcd", CaseSensitive::No ) )
+with expansion:
+  "abc" not contains: "abcd" (case insensitive)
+
+-------------------------------------------------------------------------------
 CaseInsensitiveEqualsTo is case insensitive
   Degenerate cases
 -------------------------------------------------------------------------------
@@ -20260,6 +20301,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2440 | 2239 passed | 158 failed | 43 failed as expected
 

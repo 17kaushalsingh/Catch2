@@ -692,6 +692,20 @@ not ok {test-number} - false with 1 message: 'a := 1'
 ok {test-number} - true with 1 message: 'a := 1'
 # Captures outlive section end
 not ok {test-number} - false with 1 message: 'a := 1'
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - empty, ContainsSubstring( "", CaseSensitive::No ) for: "" contains: "" (case insensitive)
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - empty, ContainsSubstring( "", CaseSensitive::Yes ) for: "" contains: ""
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - abc, ContainsSubstring( "", CaseSensitive::No ) for: "abc" contains: "" (case insensitive)
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - empty, !ContainsSubstring( "a", CaseSensitive::No ) for: "" not contains: "a" (case insensitive)
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - abc, ContainsSubstring( "BC", CaseSensitive::No ) for: "abc" contains: "BC" (case insensitive)
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - abc, ContainsSubstring( "ABC", CaseSensitive::No ) for: "abc" contains: "ABC" (case insensitive)
+# Case insensitive ContainsSubstring handles empty and edge case inputs
+ok {test-number} - abc, !ContainsSubstring( "abcd", CaseSensitive::No ) for: "abc" not contains: "abcd" (case insensitive)
 # CaseInsensitiveEqualsTo is case insensitive
 ok {test-number} - eq( "", "" ) for: true
 # CaseInsensitiveEqualsTo is case insensitive
@@ -4874,5 +4888,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2452
 

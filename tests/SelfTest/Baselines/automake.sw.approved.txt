@@ -107,6 +107,7 @@ Nor would this
 :test-result: PASS Capture and info messages
 :test-result: FAIL Captures do not leave block with an exception
 :test-result: FAIL Captures outlive section end
+:test-result: PASS Case insensitive ContainsSubstring handles empty and edge case inputs
 :test-result: PASS CaseInsensitiveEqualsTo is case insensitive
 :test-result: PASS CaseInsensitiveLess is case insensitive
 :test-result: PASS Character pretty printing
