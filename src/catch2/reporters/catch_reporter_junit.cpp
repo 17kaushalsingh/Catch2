@@ -193,6 +193,17 @@ namespace Catch {
         writeSection( className, "", rootSection, stats.testInfo->okToFail() );
     }
 
+    namespace {
+        bool hasAssertionsInTree(
+            CumulativeReporterBase::SectionNode const& node ) {
+            if ( node.stats.assertions.total() > 0 ) { return true; }
+            for ( auto const& child : node.childSections ) {
+                if ( hasAssertionsInTree( *child ) ) { return true; }
+            }
+            return false;
+        }
+    } // namespace
+
     void JunitReporter::writeSection( std::string const& className,
                                       std::string const& rootName,
                                       SectionNode const& sectionNode,
@@ -201,7 +212,14 @@ namespace Catch {
         if( !rootName.empty() )
             name = rootName + '/' + name;
 
-        if ( sectionNode.stats.assertions.total() > 0
+        // The section representing the TEST_CASE itself is also written
+        // out if the test case has no assertions at all (neither in the
+        // section itself, nor in any nested one), so that such test cases
+        // are still visible in the report.
+        const bool isEmptyTestCase =
+            rootName.empty() && !hasAssertionsInTree( sectionNode );
+        if ( isEmptyTestCase
+           || sectionNode.stats.assertions.total() > 0
            || !sectionNode.stdOut.empty()
            || !sectionNode.stdErr.empty() ) {
             XmlWriter::ScopedElement e = xml.scopedElement( "testcase" );

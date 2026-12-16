@@ -633,6 +633,17 @@ set_tests_properties("Reporters::JUnit::NamespacesAreNormalized"
     PASS_REGULAR_EXPRESSION "testcase classname=\"SelfTest(\.exe)?\\.A\\.B\\.TestClass\""
 )
 
+add_test(NAME "Reporters::JUnit::TestCasesWithoutAssertionsAreReported"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      --reporter junit
+      "An empty test with no assertions"
+)
+set_tests_properties("Reporters::JUnit::TestCasesWithoutAssertionsAreReported"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "testcase classname=\"SelfTest(\.exe)?\\.global\" name=\"An empty test with no assertions\""
+)
+
 if(CATCH_ENABLE_CONFIGURE_TESTS)
   foreach(testName "DefaultReporter" "Disable" "DisableStringification"
                     "ExperimentalRedirect")
