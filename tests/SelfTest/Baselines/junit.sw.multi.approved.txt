@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="<exe-name>" errors="17" failures="141" skipped="12" tests="2445" hostname="tbd" time="{duration}" timestamp="{iso8601-timestamp}">
+  <testsuite name="<exe-name>" errors="17" failures="141" skipped="12" tests="2450" hostname="tbd" time="{duration}" timestamp="{iso8601-timestamp}">
     <properties>
       <property name="random-seed" value="1"/>
       <property name="filters" value="&quot;*&quot; ~[!nonportable] ~[!benchmark] ~[approvals]"/>
@@ -1325,6 +1325,12 @@ FAILED:
 at Exception.tests.cpp:<line number>
       </error>
     </testcase>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Matching permutation" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Same order" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Different multiplicities" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Different lengths" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Compare against std::initializer_list" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Unscoped capture outlives scope" time="{duration}" status="run">
       <skipped message="TEST_CASE tagged with !mayfail"/>
       <failure message="false" type="REQUIRE">

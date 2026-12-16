@@ -1640,6 +1640,12 @@ at Matchers.tests.cpp:<line number>
     <testCase name="Type conversions of RangeEquals and similar/Ranges with begin that needs ADL" duration="{duration}"/>
     <testCase name="Type conversions of RangeEquals and similar/Custom predicate" duration="{duration}"/>
     <testCase name="Type conversions of RangeEquals and similar/Custom predicate/Two equal non-empty containers (close enough)" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Matching permutation" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Same order" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Different multiplicities" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Different lengths" duration="{duration}"/>
+    <testCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order/Compare against std::initializer_list" duration="{duration}"/>
     <testCase name="Usage of AllMatch range matcher" duration="{duration}"/>
     <testCase name="Usage of AllMatch range matcher/Basic usage" duration="{duration}"/>
     <testCase name="Usage of AllMatch range matcher/Type requires ADL found begin and end" duration="{duration}"/>

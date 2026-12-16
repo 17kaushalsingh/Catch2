@@ -17374,6 +17374,64 @@ There is no extra whitespace here
     </Exception>
     <OverallResult success="false" skips="0"/>
   </TestCase>
+  <TestCase name="UnorderedRangeEquals passes elements to the predicate in a consistent order" tags="[matchers][quantifiers][templated]" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+    <Section name="Matching permutation" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+      <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+        <Original>
+          tested, UnorderedRangeEquals( expected, a_equals_b )
+        </Original>
+        <Expanded>
+          { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Same order" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+      <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+        <Original>
+          tested, UnorderedRangeEquals( expected, a_equals_b )
+        </Original>
+        <Expanded>
+          { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Different multiplicities" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+      <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+        <Original>
+          tested, !UnorderedRangeEquals( expected, a_equals_b )
+        </Original>
+        <Expanded>
+          { {?}, {?}, {?}, {?} } not unordered elements are { {?}, {?}, {?}, {?} }
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Different lengths" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+      <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+        <Original>
+          tested, !UnorderedRangeEquals( expected, a_equals_b )
+        </Original>
+        <Expanded>
+          { {?}, {?}, {?}, {?} } not unordered elements are { {?}, {?}, {?} }
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Compare against std::initializer_list" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+      <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/MatchersRanges.tests.cpp" >
+        <Original>
+          tested, UnorderedRangeEquals( { ElementB{ 3 }, ElementB{ 2 }, ElementB{ 2 }, ElementB{ 1 } }, a_equals_b )
+        </Original>
+        <Expanded>
+          { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="Unscoped capture outlives scope" tags="[!shouldfail][capture][messages][unscoped]" filename="tests/<exe-name>/UsageTests/Message.tests.cpp" >
     <Section name="A" filename="tests/<exe-name>/UsageTests/Message.tests.cpp" >
       <OverallResults successes="0" failures="1" expectedFailures="0" skipped="false"/>
@@ -23496,6 +23554,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2237" failures="158" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="337" failures="96" expectedFailures="18" skips="6"/>
 </Catch2TestRun>

@@ -78,10 +78,10 @@ namespace Catch {
             bool match( RangeLike&& rng ) const {
                 using std::begin;
                 using std::end;
-                return Catch::Detail::is_permutation( begin( m_desired ),
-                                                      end( m_desired ),
-                                                      begin( rng ),
+                return Catch::Detail::is_permutation( begin( rng ),
                                                       end( rng ),
+                                                      begin( m_desired ),
+                                                      end( m_desired ),
                                                       m_predicate );
             }
 

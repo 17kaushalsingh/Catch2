@@ -327,6 +327,10 @@ the individual elements using `operator==` by default.
 
 Both `RangeEquals` and `UnorderedRangeEquals` optionally accept a
 predicate which can be used to compare the containers element-wise.
+The predicate is always called with an element of the tested range as
+its first argument, and an element of the target range as its second
+argument, so the two ranges can have different element types and
+the predicate only has to be callable for that specific order of types.
 
 To check a container elementwise against a given matcher, use
 `AllMatch`.

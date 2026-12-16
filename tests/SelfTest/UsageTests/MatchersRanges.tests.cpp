@@ -841,6 +841,54 @@ TEST_CASE( "Usage of UnorderedRangeEquals range matcher",
     }
 }
 
+namespace {
+    struct ElementA {
+        int i;
+    };
+    struct ElementB {
+        int j;
+    };
+} // namespace
+
+TEST_CASE( "UnorderedRangeEquals passes elements to the predicate in a consistent order",
+           "[matchers][templated][quantifiers]" ) {
+    using Catch::Matchers::UnorderedRangeEquals;
+
+    // The predicate is only callable as `( ElementA, ElementB )`, so
+    // the matcher must always pass element from the tested range first,
+    // and element from the expected range second.
+    auto a_equals_b = []( ElementA const& a, ElementB const& b ) {
+        return a.i == b.j;
+    };
+
+    const std::vector<ElementA> tested{ { 1 }, { 2 }, { 2 }, { 3 } };
+
+    SECTION( "Matching permutation" ) {
+        const std::vector<ElementB> expected{ { 2 }, { 3 }, { 1 }, { 2 } };
+        CHECK_THAT( tested, UnorderedRangeEquals( expected, a_equals_b ) );
+    }
+    SECTION( "Same order" ) {
+        const std::vector<ElementB> expected{ { 1 }, { 2 }, { 2 }, { 3 } };
+        CHECK_THAT( tested, UnorderedRangeEquals( expected, a_equals_b ) );
+    }
+    SECTION( "Different multiplicities" ) {
+        const std::vector<ElementB> expected{ { 2 }, { 3 }, { 1 }, { 3 } };
+        CHECK_THAT( tested, !UnorderedRangeEquals( expected, a_equals_b ) );
+    }
+    SECTION( "Different lengths" ) {
+        const std::vector<ElementB> expected{ { 2 }, { 3 }, { 1 } };
+        CHECK_THAT( tested, !UnorderedRangeEquals( expected, a_equals_b ) );
+    }
+    SECTION( "Compare against std::initializer_list" ) {
+        CHECK_THAT( tested,
+                    UnorderedRangeEquals( { ElementB{ 3 },
+                                            ElementB{ 2 },
+                                            ElementB{ 2 },
+                                            ElementB{ 1 } },
+                                          a_equals_b ) );
+    }
+}
+
 /**
  * Return true if the type given has a random access iterator type.
  */

@@ -14965,6 +14965,66 @@ due to unexpected exception with message:
   3.14000000000000012
 
 -------------------------------------------------------------------------------
+UnorderedRangeEquals passes elements to the predicate in a consistent order
+  Matching permutation
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( tested, UnorderedRangeEquals( expected, a_equals_b ) )
+with expansion:
+  { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+
+-------------------------------------------------------------------------------
+UnorderedRangeEquals passes elements to the predicate in a consistent order
+  Same order
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( tested, UnorderedRangeEquals( expected, a_equals_b ) )
+with expansion:
+  { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+
+-------------------------------------------------------------------------------
+UnorderedRangeEquals passes elements to the predicate in a consistent order
+  Different multiplicities
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( tested, !UnorderedRangeEquals( expected, a_equals_b ) )
+with expansion:
+  { {?}, {?}, {?}, {?} } not unordered elements are { {?}, {?}, {?}, {?} }
+
+-------------------------------------------------------------------------------
+UnorderedRangeEquals passes elements to the predicate in a consistent order
+  Different lengths
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( tested, !UnorderedRangeEquals( expected, a_equals_b ) )
+with expansion:
+  { {?}, {?}, {?}, {?} } not unordered elements are { {?}, {?}, {?} }
+
+-------------------------------------------------------------------------------
+UnorderedRangeEquals passes elements to the predicate in a consistent order
+  Compare against std::initializer_list
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( tested, UnorderedRangeEquals( { ElementB{ 3 }, ElementB{ 2 }, ElementB{ 2 }, ElementB{ 1 } }, a_equals_b ) )
+with expansion:
+  { {?}, {?}, {?}, {?} } unordered elements are { {?}, {?}, {?}, {?} }
+
+-------------------------------------------------------------------------------
 Unscoped capture outlives scope
   A
 -------------------------------------------------------------------------------
@@ -20249,6 +20309,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2438 | 2237 passed | 158 failed | 43 failed as expected
 

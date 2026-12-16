@@ -66,6 +66,29 @@ namespace Catch {
             return std::distance( first, last );
         }
 
+        /**
+         * Calls the wrapped comparator with the arguments swapped
+         */
+        template <typename Comparator>
+        class SwappedArguments {
+            Comparator& m_cmp;
+
+        public:
+            constexpr explicit SwappedArguments( Comparator& cmp ):
+                m_cmp( cmp ) {}
+
+            template <typename T, typename U>
+            constexpr bool operator()( T const& lhs, U const& rhs ) const {
+                return m_cmp( rhs, lhs );
+            }
+        };
+
+        // `cmp` is only ever called with an element of the first range as
+        // the first argument, and an element of the second range as the
+        // second argument, so elements from the same range are never
+        // compared directly. Instead, the first element of the second range
+        // that is equal to the current element of the first range is used
+        // to stand in for it.
         template <typename ForwardIter1,
                   typename Sentinel1,
                   typename ForwardIter2,
@@ -76,19 +99,24 @@ namespace Catch {
                                              ForwardIter2 first_2,
                                              const Sentinel2 end_2,
                                              Comparator cmp ) {
+            SwappedArguments<Comparator> swapped_cmp( cmp );
+
             auto cursor = first_1;
             while ( cursor != end_1 ) {
-                if ( find_sentinel( first_1, cursor, *cursor, cmp ) ==
+                const auto representative =
+                    find_sentinel( first_2, end_2, *cursor, swapped_cmp );
+                // Not a single instance in 2nd range, so it cannot be a
+                // permutation of 1st range
+                if ( representative == end_2 ) { return false; }
+
+                if ( find_sentinel( first_1, cursor, *representative, cmp ) ==
                      cursor ) {
                     // we haven't checked this element yet
                     const auto count_in_range_2 =
-                        count_sentinel( first_2, end_2, *cursor, cmp );
-                    // Not a single instance in 2nd range, so it cannot be a
-                    // permutation of 1st range
-                    if ( count_in_range_2 == 0 ) { return false; }
+                        count_sentinel( first_2, end_2, *cursor, swapped_cmp );
 
                     const auto count_in_range_1 =
-                        count_sentinel( cursor, end_1, *cursor, cmp );
+                        count_sentinel( cursor, end_1, *representative, cmp );
                     if ( count_in_range_1 != count_in_range_2 ) {
                         return false;
                     }
