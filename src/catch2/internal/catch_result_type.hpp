@@ -50,8 +50,10 @@ namespace Catch {
 
     constexpr ResultDisposition::Flags operator|( ResultDisposition::Flags lhs,
                                         ResultDisposition::Flags rhs ) {
-        return static_cast<ResultDisposition::Flags>( static_cast<int>( lhs ) |
-                                                      static_cast<int>( rhs ) );
+        // The flags are bitwise-combinable, so the result of the OR is
+        // intentionally not limited to the enumerators' values.
+        return static_cast<ResultDisposition::Flags>( // NOLINT(clang-analyzer-optin.core.EnumCastOutOfRange)
+            static_cast<int>( lhs ) | static_cast<int>( rhs ) );
     }
 
     constexpr bool isFalseTest( int flags ) {
