@@ -2735,6 +2735,26 @@ Approx( 1.23399996757507324 )
     </Expression>
     <OverallResult success="true" skips="0"/>
   </TestCase>
+  <TestCase name="AssertionHandler can report ExpressionFailed with a message" tags="[!shouldfail][assertion-handler]" filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
+    <Expression success="false" type="CHECK" filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
+      <Original>
+        Dummy
+      </Original>
+      <Expanded>
+        Dummy
+      </Expanded>
+      <ExpressionFailed filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
+        Message describing the failed expression
+      </ExpressionFailed>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="AssertionHandler can report ExpressionFailed with a message and no expression" tags="[!shouldfail][assertion-handler]" filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
+    <ExpressionFailed filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
+      Message describing a failure without an expression
+    </ExpressionFailed>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="Assertions can be nested - CHECK" tags="[!shouldfail][assertions]" filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
     <Expression success="false" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp" >
       <Original>
@@ -23495,6 +23515,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2232" failures="158" expectedFailures="45" skips="12"/>
+  <OverallResultsCases successes="336" failures="96" expectedFailures="20" skips="6"/>
 </Catch2TestRun>

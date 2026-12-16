@@ -94,6 +94,8 @@
 :test-result: PASS Approximate comparisons with mixed numeric types
 :test-result: PASS Arbitrary predicate matcher
 :test-result: PASS Assertion macros support bit operators and bool conversions
+:test-result: XFAIL AssertionHandler can report ExpressionFailed with a message
+:test-result: XFAIL AssertionHandler can report ExpressionFailed with a message and no expression
 :test-result: XFAIL Assertions can be nested - CHECK
 :test-result: XFAIL Assertions can be nested - REQUIRE
 :test-result: PASS Assertions then sections

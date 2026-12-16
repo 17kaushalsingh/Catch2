@@ -2583,6 +2583,27 @@ with expansion:
   !(Val: 1 ^ Val: 1)
 
 -------------------------------------------------------------------------------
+AssertionHandler can report ExpressionFailed with a message
+-------------------------------------------------------------------------------
+AssertionHandler.tests.cpp:<line number>
+...............................................................................
+
+AssertionHandler.tests.cpp:<line number>: FAILED:
+  CHECK( Dummy )
+with message:
+  Message describing the failed expression
+
+-------------------------------------------------------------------------------
+AssertionHandler can report ExpressionFailed with a message and no expression
+-------------------------------------------------------------------------------
+AssertionHandler.tests.cpp:<line number>
+...............................................................................
+
+AssertionHandler.tests.cpp:<line number>: FAILED:
+with message:
+  Message describing a failure without an expression
+
+-------------------------------------------------------------------------------
 Assertions can be nested - CHECK
 -------------------------------------------------------------------------------
 AssertionHandler.tests.cpp:<line number>
@@ -20260,6 +20281,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  458 |  336 passed |  96 failed | 6 skipped | 20 failed as expected
+assertions: 2435 | 2232 passed | 158 failed | 45 failed as expected
 

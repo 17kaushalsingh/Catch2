@@ -616,6 +616,10 @@ ok {test-number} - HasBitOperators{ 1 } & HasBitOperators{ 1 } for: Val: 1 & Val
 ok {test-number} - lhs ^ rhs for: Val: 1 ^ Val: 2
 # Assertion macros support bit operators and bool conversions
 ok {test-number} - !(lhs ^ lhs) for: !(Val: 1 ^ Val: 1)
+# AssertionHandler can report ExpressionFailed with a message
+not ok {test-number} - Dummy with 1 message: 'Message describing the failed expression'
+# AssertionHandler can report ExpressionFailed with a message and no expression
+not ok {test-number} - with 1 message: 'Message describing a failure without an expression'
 # Assertions can be nested - CHECK
 not ok {test-number} - i > 10 for: 2 > 10
 # Assertions can be nested - CHECK
@@ -4885,5 +4889,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2447
 

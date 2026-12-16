@@ -17,6 +17,33 @@ TEST_CASE( "Incomplete AssertionHandler", "[assertion-handler][!shouldfail]" ) {
 }
 
 
+TEST_CASE( "AssertionHandler can report ExpressionFailed with a message",
+           "[assertion-handler][!shouldfail]" ) {
+    Catch::AssertionHandler catchAssertionHandler(
+        "CHECK"_catch_sr,
+        CATCH_INTERNAL_LINEINFO,
+        "Dummy",
+        Catch::ResultDisposition::ContinueOnFailure );
+    catchAssertionHandler.handleMessage(
+        Catch::ResultWas::ExpressionFailed,
+        "Message describing the failed expression" );
+    catchAssertionHandler.complete();
+}
+
+TEST_CASE( "AssertionHandler can report ExpressionFailed with a message and no expression",
+           "[assertion-handler][!shouldfail]" ) {
+    Catch::AssertionHandler catchAssertionHandler(
+        "CHECK"_catch_sr,
+        CATCH_INTERNAL_LINEINFO,
+        "",
+        Catch::ResultDisposition::ContinueOnFailure );
+    catchAssertionHandler.handleMessage(
+        Catch::ResultWas::ExpressionFailed,
+        "Message describing a failure without an expression" );
+    catchAssertionHandler.complete();
+}
+
+
 static int foo( int i ) {
     REQUIRE( i > 10 );
     return 42;

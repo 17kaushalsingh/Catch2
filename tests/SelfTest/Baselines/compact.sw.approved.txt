@@ -334,6 +334,8 @@ Compilation.tests.cpp:<line number>: passed: !(lhs & rhs) for: !(Val: 1 & Val: 2
 Compilation.tests.cpp:<line number>: passed: HasBitOperators{ 1 } & HasBitOperators{ 1 } for: Val: 1 & Val: 1
 Compilation.tests.cpp:<line number>: passed: lhs ^ rhs for: Val: 1 ^ Val: 2
 Compilation.tests.cpp:<line number>: passed: !(lhs ^ lhs) for: !(Val: 1 ^ Val: 1)
+AssertionHandler.tests.cpp:<line number>: failed: Dummy with 1 message: 'Message describing the failed expression'
+AssertionHandler.tests.cpp:<line number>: failed: with 1 message: 'Message describing a failure without an expression'
 AssertionHandler.tests.cpp:<line number>: failed: i > 10 for: 2 > 10
 AssertionHandler.tests.cpp:<line number>: failed: unexpected exception with message: '{ nested assertion failed }'; expression was: foo( 2 ) == 2
 AssertionHandler.tests.cpp:<line number>: passed: true
@@ -2993,7 +2995,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  458 |  336 passed |  96 failed | 6 skipped | 20 failed as expected
+assertions: 2435 | 2232 passed | 158 failed | 45 failed as expected
 
 

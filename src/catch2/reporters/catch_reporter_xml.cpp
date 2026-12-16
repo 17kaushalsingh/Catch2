@@ -151,6 +151,17 @@ namespace Catch {
             case ResultWas::Warning:
                 // Warning will already have been written
                 break;
+            case ResultWas::ExpressionFailed:
+                // Failed expressions usually carry no message of their
+                // own, but ones reported manually through the
+                // `AssertionHandler` can.
+                if ( result.hasMessage() ) {
+                    m_xml.startElement( "ExpressionFailed" );
+                    writeSourceInfo( result.getSourceInfo() );
+                    m_xml.writeText( result.getMessage() );
+                    m_xml.endElement();
+                }
+                break;
             case ResultWas::ExplicitFailure:
                 m_xml.startElement( "Failure" );
                 writeSourceInfo( result.getSourceInfo() );

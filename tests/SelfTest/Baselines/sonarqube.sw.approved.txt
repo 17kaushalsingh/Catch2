@@ -3,6 +3,21 @@
 <testExecutions version="1"loose text artifact
 >
   <file path="tests/<exe-name>/IntrospectiveTests/AssertionHandler.tests.cpp">
+    <testCase name="AssertionHandler can report ExpressionFailed with a message" duration="{duration}">
+      <skipped message="CHECK(Dummy)">
+FAILED:
+	CHECK( Dummy )
+Message describing the failed expression
+at AssertionHandler.tests.cpp:<line number>
+      </skipped>
+    </testCase>
+    <testCase name="AssertionHandler can report ExpressionFailed with a message and no expression" duration="{duration}">
+      <skipped message="CHECK()">
+FAILED:
+Message describing a failure without an expression
+at AssertionHandler.tests.cpp:<line number>
+      </skipped>
+    </testCase>
     <testCase name="Assertions can be nested - CHECK" duration="{duration}">
       <skipped message="REQUIRE(i > 10)">
 FAILED:
