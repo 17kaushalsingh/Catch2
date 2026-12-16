@@ -41,8 +41,11 @@ TEST_CASE( "Looped section" ) {
 If the last section in a test fails, it might be run again. This is because
 Catch2 discovers `SECTION`s dynamically, as they are about to run, and
 if the last section in test case is aborted during execution (e.g. via
-the `REQUIRE` family of macros), Catch2 does not know that there are no
-more sections in that test case and must run the test case again.
+the `REQUIRE` family of macros, `SKIP`, or an exception), Catch2 does
+not know that there are no more sections in that test case and must run
+the test case again. During this extra run, sections that have already
+completed are not run again, but code outside of them, including
+assertions, is executed again.
 
 
 ### MinGW/CygWin compilation (linking) is extremely slow
