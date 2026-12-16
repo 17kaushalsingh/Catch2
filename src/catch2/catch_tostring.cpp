@@ -291,4 +291,11 @@ std::string StringMaker<double>::convert(double value) {
     return Detail::fpToString(value, precision);
 }
 
+int StringMaker<long double>::precision =
+    std::numeric_limits<long double>::max_digits10;
+
+std::string StringMaker<long double>::convert(long double value) {
+    return Detail::fpToString(value, precision) + 'L';
+}
+
 } // end namespace Catch

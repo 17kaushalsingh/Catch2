@@ -112,8 +112,8 @@ TEST_CASE() {
 
 > [Introduced](https://github.com/catchorg/Catch2/issues/1614) in Catch2 2.8.0.
 
-Catch provides a built-in `StringMaker` specialization for both `float`
-and `double`. By default, it uses what we think is a reasonable precision,
+Catch provides a built-in `StringMaker` specialization for `float`,
+`double` and `long double`. By default, it uses what we think is a reasonable precision,
 but you can customize it by modifying the `precision` static variable
 inside the `StringMaker` specialization, like so:
 

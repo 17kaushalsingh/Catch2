@@ -9809,6 +9809,23 @@ with expansion:
   17 == 17
 
 -------------------------------------------------------------------------------
+Precision of floating point stringification can be set
+  Long double
+-------------------------------------------------------------------------------
+ToStringGeneral.tests.cpp:<line number>
+...............................................................................
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( str1.size() == 3 + 5 )
+with expansion:
+  8 == 8
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  REQUIRE( str2.size() == 3 + 15 )
+with expansion:
+  18 == 18
+
+-------------------------------------------------------------------------------
 Predicate matcher can accept const char*
 -------------------------------------------------------------------------------
 Matchers.tests.cpp:<line number>
@@ -20261,5 +20278,5 @@ Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
 test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+assertions: 2435 | 2234 passed | 158 failed | 43 failed as expected
 

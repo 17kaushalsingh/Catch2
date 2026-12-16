@@ -2388,6 +2388,7 @@ at Skip.tests.cpp:<line number>
     <testCase name="Precision of floating point stringification can be set" duration="{duration}"/>
     <testCase name="Precision of floating point stringification can be set/Floats" duration="{duration}"/>
     <testCase name="Precision of floating point stringification can be set/Double" duration="{duration}"/>
+    <testCase name="Precision of floating point stringification can be set/Long double" duration="{duration}"/>
     <testCase name="Static arrays are convertible to string" duration="{duration}"/>
     <testCase name="Static arrays are convertible to string/Single item" duration="{duration}"/>
     <testCase name="Static arrays are convertible to string/Multiple" duration="{duration}"/>

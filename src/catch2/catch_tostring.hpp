@@ -305,6 +305,12 @@ namespace Catch {
         CATCH_EXPORT static int precision;
     };
 
+    template<>
+    struct StringMaker<long double> {
+        static std::string convert(long double value);
+        CATCH_EXPORT static int precision;
+    };
+
     template <typename T>
     struct StringMaker<T*> {
         template <typename U>

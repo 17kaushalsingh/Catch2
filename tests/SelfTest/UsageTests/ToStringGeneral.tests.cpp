@@ -150,6 +150,22 @@ TEST_CASE("Precision of floating point stringification can be set", "[toString][
 
         sm::precision = oldPrecision;
     }
+    SECTION("Long double") {
+        using sm = Catch::StringMaker<long double>;
+        const auto oldPrecision = sm::precision;
+
+        const long double testLongDouble = 1.123456789012345678901234567899L;
+        sm::precision = 5;
+        auto str1 = sm::convert(testLongDouble);
+        // "1." prefix = 2 chars, L suffix is another char
+        CHECK(str1.size() == 3 + 5);
+
+        sm::precision = 15;
+        auto str2 = sm::convert(testLongDouble);
+        REQUIRE(str2.size() == 3 + 15);
+
+        sm::precision = oldPrecision;
+    }
 }
 
 namespace {

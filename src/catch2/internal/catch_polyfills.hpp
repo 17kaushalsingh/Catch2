@@ -12,6 +12,7 @@ namespace Catch {
 
     bool isnan(float f);
     bool isnan(double d);
+    bool isnan(long double ld);
 
     float nextafter(float x, float y);
     double nextafter(double x, double y);

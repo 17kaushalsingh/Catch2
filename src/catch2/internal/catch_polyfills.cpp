@@ -21,6 +21,9 @@ namespace Catch {
     bool isnan(double d) {
         return std::isnan(d);
     }
+    bool isnan(long double ld) {
+        return std::isnan(ld);
+    }
 #else
     // For now we only use this for embarcadero
     bool isnan(float f) {
@@ -28,6 +31,9 @@ namespace Catch {
     }
     bool isnan(double d) {
         return std::_isnan(d);
+    }
+    bool isnan(long double ld) {
+        return std::_isnan(static_cast<double>(ld));
     }
 #endif
 
