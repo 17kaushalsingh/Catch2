@@ -811,11 +811,12 @@ namespace Catch {
     void RunContext::handleUnfinishedSections() {
         // If sections ended prematurely due to an exception we stored their
         // infos here so we can tear them down outside the unwind process.
-        for ( auto it = m_unfinishedSections.rbegin(),
-                   itEnd = m_unfinishedSections.rend();
-              it != itEnd;
-              ++it ) {
-            sectionEnded( CATCH_MOVE( *it ) );
+        // They are stored in the order the sections were destroyed in, so
+        // the innermost section is first, and we need to end them in the
+        // same order to keep the reporter's view of the section stack
+        // consistent.
+        for ( auto& endInfo : m_unfinishedSections ) {
+            sectionEnded( CATCH_MOVE( endInfo ) );
         }
         m_unfinishedSections.clear();
     }

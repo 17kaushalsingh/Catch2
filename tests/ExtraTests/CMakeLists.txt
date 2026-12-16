@@ -272,6 +272,17 @@ set_tests_properties(BenchmarksInCumulativeReporter
     COST 30
 )
 
+add_executable(SectionOrderWithSkipInCumulativeReporter ${TESTS_DIR}/X41-SectionOrderWithSkipInCumulativeReporter.cpp)
+target_link_libraries(SectionOrderWithSkipInCumulativeReporter PRIVATE Catch2::Catch2WithMain)
+add_test(
+  NAME Reporters::CumulativeBaseKeepsSectionOrderWithSkip
+  COMMAND SectionOrderWithSkipInCumulativeReporter --reporter sectionTreeReporter
+)
+set_tests_properties(Reporters::CumulativeBaseKeepsSectionOrderWithSkip
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "Scenario{Given{When A,When B,When C}}\n"
+)
+
 add_executable(CasingInReporterNames ${TESTS_DIR}/X23-CasingInReporterNames.cpp)
 target_link_libraries(CasingInReporterNames PRIVATE Catch2::Catch2WithMain)
 add_test(
