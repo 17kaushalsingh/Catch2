@@ -297,7 +297,9 @@ function(catch_discover_tests_impl)
     COMMAND ${_TEST_EXECUTOR} "${_TEST_EXECUTABLE}" ${spec}
       --list-tests
       --reporter "json::verbosity=${_Verbosity}"
-      --out "${listing_output_path}"
+      # Passed as a single argument, because on Windows (and thus also under
+      # Wine) a separate path starting with '/' would be parsed as an option.
+      "--out=${listing_output_path}"
       --order lex # Make sure the output order, and thus test registration order, is consistent across runs.
     OUTPUT_VARIABLE listing_output
     RESULT_VARIABLE result
