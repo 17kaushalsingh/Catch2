@@ -44,6 +44,18 @@ namespace Catch {
             if ( info.throws() ) { writer.write( "throws"_sr ); }
         }
 
+        void writeEstimate( JsonObjectWriter&& writer,
+                            Benchmark::Estimate<Benchmark::FDuration> const&
+                                estimate ) {
+            writer.write( "value"_sr ).write( estimate.point.count() );
+            writer.write( "lower-bound"_sr )
+                .write( estimate.lower_bound.count() );
+            writer.write( "upper-bound"_sr )
+                .write( estimate.upper_bound.count() );
+            writer.write( "confidence-interval"_sr )
+                .write( estimate.confidence_interval );
+        }
+
     } // namespace
 
     JsonReporter::JsonReporter( ReporterConfig&& config ):
@@ -308,10 +320,59 @@ namespace Catch {
     }
 
 
-    void JsonReporter::benchmarkPreparing( StringRef name ) { (void)name; }
-    void JsonReporter::benchmarkStarting( BenchmarkInfo const& ) {}
-    void JsonReporter::benchmarkEnded( BenchmarkStats<> const& ) {}
-    void JsonReporter::benchmarkFailed( StringRef error ) { (void)error; }
+    void JsonReporter::benchmarkPreparing( StringRef name ) {
+        assert( isInside( Writer::Array ) );
+        // The benchmark object stays open until the benchmark either ends
+        // or fails.
+        auto& benchmarkObject = startObject();
+        benchmarkObject.write( "kind"_sr ).write( "benchmark"_sr );
+        benchmarkObject.write( "name"_sr ).write( name );
+    }
+
+    void JsonReporter::benchmarkStarting( BenchmarkInfo const& info ) {
+        assert( isInside( Writer::Object ) );
+        // All durations are in nanoseconds
+        auto& benchmarkObject = m_objectWriters.top();
+        benchmarkObject.write( "samples"_sr ).write( info.samples );
+        benchmarkObject.write( "resamples"_sr ).write( info.resamples );
+        benchmarkObject.write( "iterations"_sr ).write( info.iterations );
+        benchmarkObject.write( "clock-resolution"_sr )
+            .write( info.clockResolution );
+        benchmarkObject.write( "clock-cost"_sr ).write( info.clockCost );
+        benchmarkObject.write( "estimated-duration"_sr )
+            .write( info.estimatedDuration );
+    }
+
+    void JsonReporter::benchmarkEnded( BenchmarkStats<> const& stats ) {
+        assert( isInside( Writer::Object ) );
+        auto& benchmarkObject = m_objectWriters.top();
+        writeEstimate( benchmarkObject.write( "mean"_sr ).writeObject(),
+                       stats.mean );
+        writeEstimate(
+            benchmarkObject.write( "standard-deviation"_sr ).writeObject(),
+            stats.standardDeviation );
+        {
+            auto outliers =
+                benchmarkObject.write( "outliers"_sr ).writeObject();
+            outliers.write( "variance"_sr ).write( stats.outlierVariance );
+            outliers.write( "low-mild"_sr ).write( stats.outliers.low_mild );
+            outliers.write( "low-severe"_sr )
+                .write( stats.outliers.low_severe );
+            outliers.write( "high-mild"_sr )
+                .write( stats.outliers.high_mild );
+            outliers.write( "high-severe"_sr )
+                .write( stats.outliers.high_severe );
+        }
+        // End the benchmark object
+        endObject();
+    }
+
+    void JsonReporter::benchmarkFailed( StringRef error ) {
+        assert( isInside( Writer::Object ) );
+        m_objectWriters.top().write( "error"_sr ).write( error );
+        // End the benchmark object
+        endObject();
+    }
 
     void JsonReporter::listReporters(
         std::vector<ReporterDescription> const& descriptions ) {
