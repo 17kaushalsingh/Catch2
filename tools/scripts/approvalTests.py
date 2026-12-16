@@ -93,16 +93,25 @@ def diffFiles(fileA, fileB):
     return [line for line in diff if line[0] in ('+', '-')]
 
 
+# The compiler reports source paths as CMake passed them, which need not
+# be symlink-resolved, so we have to strip both the resolved repo root
+# and the one we were invoked through.
+catchPaths = sorted({
+    catchPath,
+    os.path.dirname(os.path.dirname(os.path.abspath(os.path.dirname(sys.argv[0])))),
+}, key=len, reverse=True)
+
 def normalizeFilepath(line):
     # Sometimes the path separators used by compiler and Python can differ,
     # so we try to match the path with both forward and backward path
     # separators, to make the paths relative to Catch2 repo root.
-    forwardSlashPath = catchPath.replace('\\', '/')
-    if forwardSlashPath in line:
-        line = line.replace(forwardSlashPath + '/', '')
-    backwardSlashPath = catchPath.replace('/', '\\')
-    if backwardSlashPath in line:
-        line = line.replace(backwardSlashPath + '\\', '')
+    for path in catchPaths:
+        forwardSlashPath = path.replace('\\', '/')
+        if forwardSlashPath in line:
+            line = line.replace(forwardSlashPath + '/', '')
+        backwardSlashPath = path.replace('/', '\\')
+        if backwardSlashPath in line:
+            line = line.replace(backwardSlashPath + '\\', '')
 
     m = langFilenameParser.match(line)
     if m:
